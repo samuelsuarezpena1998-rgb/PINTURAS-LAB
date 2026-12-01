@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de Pinturas | Pinturas Lab</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <h1 class="logo">Pinturas <span>Lab</span></h1>
+    <button id="btn-menu" class="btn-menu" aria-label="Abrir menú">☰</button>
+    <nav id="menu" class="menu">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#carrito">Carrito (<span id="contador">0</span>)</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="banner">
+      <h2 class="titulo-pagina">Catálogo de <span>Pinturas</span></h2>
+      <p class="lema">Dale color a tus ideas</p>
+      <p>Pinturas de alta calidad para transformar tus espacios</p>
+      <a href="#catalogo" class="boton">Explorar catálogo</a>
+    </section>
+
+    <section id="catalogo" class="catalogo">
+
+      <aside class="filtros">
+        <h2>Filtros</h2>
+        <form id="form-filtros">
+
+          <fieldset>
+            <legend>Categoría</legend>
+            <label><input type="checkbox" name="categoria" value="Interior"> Interior</label>
+            <label><input type="checkbox" name="categoria" value="Exterior"> Exterior</label>
+            <label><input type="checkbox" name="categoria" value="Madera"> Madera</label>
+            <label><input type="checkbox" name="categoria" value="Pintura de aceite"> Pintura de aceite</label>
+            <label><input type="checkbox" name="categoria" value="Estuco"> Estuco</label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Marca</legend>
+            <select id="marca" aria-label="Marca">
+              <option value="todas">Todas las marcas</option>
+              <option value="Pinturas Lab">Pinturas Lab</option>
+            </select>
+          </fieldset>
+
+          <fieldset>
+            <legend>Precio</legend>
+            <label><input type="checkbox" name="precio" value="50000-99999"> Desde $50.000</label>
+            <label><input type="checkbox" name="precio" value="100000-149999"> Desde $100.000</label>
+            <label><input type="checkbox" name="precio" value="150000-99999999"> Desde $150.000</label>
+          </fieldset>
+
+          <button type="submit" class="boton">Aplicar filtros</button>
+          <button type="button" id="limpiar" class="boton secundario">Limpiar filtros</button>
+        </form>
+      </aside>
+
+      <div class="zona-productos">
+        <p id="resultado" class="resultado"></p>
+        <div id="productos" class="grid"></div>
+        <p id="sin-resultados" class="aviso" hidden>No encontramos productos con esos filtros.</p>
+      </div>
+
+    </section>
+
+    <section id="carrito" class="bloque">
+      <h2>Carrito de compras</h2>
+      <p id="carrito-vacio" class="aviso">Tu carrito está vacío. Agrega productos desde el catálogo.</p>
+      <div class="tabla-scroll">
+        <table id="tabla-carrito" hidden>
+          <thead>
+            <tr><th>Producto</th><th>Cant.</th><th>Subtotal</th><th>Quitar</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="total">Total: <strong id="total">$0</strong></p>
+      <button id="vaciar" class="boton secundario" type="button">Vaciar carrito</button>
+    </section>
+
+    <section id="contacto" class="bloque">
+      <h2>Contáctanos</h2>
+      <form id="form-contacto" novalidate>
+        <label for="nombre">Nombre
+          <input type="text" id="nombre" placeholder="Tu nombre completo">
+        </label>
+        <p class="error" id="error-nombre"></p>
+        <label for="correo">Correo electrónico
+          <input type="email" id="correo" placeholder="correo@ejemplo.com">
+        </label>
+        <p class="error" id="error-correo"></p>
+        <label for="mensaje">Mensaje
+          <textarea id="mensaje" rows="4" placeholder="¿En qué podemos ayudarte?"></textarea>
+        </label>
+        <p class="error" id="error-mensaje"></p>
+        <button type="submit" class="boton">Enviar mensaje</button>
+        <p id="exito" class="exito" hidden>¡Gracias! Recibimos tu mensaje y te responderemos pronto.</p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>Pinturas Lab · Tu tienda de pinturas · Colombia</p>
+    <p>Evidencia </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
